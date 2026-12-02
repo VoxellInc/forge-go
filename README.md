@@ -1,24 +1,16 @@
 # forge-go
 
-Go client for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's GPU-native text-embedding and retrieval platform.
+[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
+[![Go Reference](https://pkg.go.dev/badge/github.com/VoxellInc/forge-go.svg)](https://pkg.go.dev/github.com/VoxellInc/forge-go)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
 
-Voxell's Ingot-8B-R3 ranks #1 for English on the public MTEB leaderboard (English v2), with a 75.98
-mean task score across 41 tasks. See the [model card](https://huggingface.co/JCorners/Ingot-8B-R3)
-and [Voxell Forge](https://voxell.ai/forge/).
+Go client for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's GPU-native text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform.
 
-Voxell also publishes retrieval receipts measured on four public corpora: SEC filings (2,010
-documents), USPTO patents (4,008), NASA technical reports (1,210), and arXiv technical papers (589).
-That is 7,817 documents and 980,885 passages, with 200 questions per corpus, measured 2026-10-05.
-Across the 800 questions the first result answers the question for 83% (SEC 91%, arXiv 86.5%,
-patents 86.5%, NASA 67%), one of the top three results answers it for 90% (95%, 96%, 91.5%, 78%),
-and the right document is in the top ten for 95%. With two-stage neural reranking (`Max`), Voxell
-Forge reaches `0.8849 nDCG@10` and `75.93% Strict@1`.
-[Read the receipts](https://voxell.ai/retrieval/).
+Voxell's `Ingot-8B-R3` ranks #1 for English on the public MTEB leaderboard (English v2), with a `75.98` mean task score across 41 tasks. See the [model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [Voxell Forge](https://voxell.ai/forge/).
 
-Native **gRPC + protobuf** transport over **mutual TLS**, not HTTP/JSON. Embedding responses
-are dense float arrays; protobuf packs them as binary (4 bytes/float) instead of JSON text, so the
-vector payload is smaller and parses faster. A client certificate identifies the connection and
-your API key authorizes each request.
+Voxell publishes retrieval receipts measured on four public corpora: SEC filings (2,010 documents), USPTO patents (4,008), NASA technical reports (1,210), and arXiv technical papers (589). Across 7,817 documents, 980,885 passages, and 800 evaluation questions (200 per corpus, measured 2026-10-05), the first result answers the question for 83% (SEC 91%, arXiv 86.5%, patents 86.5%, NASA 67%), one of the top three results answers it for 90% (95%, 96%, 91.5%, 78%), and the right document is in the top ten for 95%. With two-stage neural reranking (`Max`), Voxell Forge reaches `0.8849 nDCG@10` and `75.93% Strict@1`. [Read the receipts](https://voxell.ai/retrieval/).
+
+Native **gRPC + protobuf** transport over **mutual TLS**, alongside OpenAI-compatible HTTPS (`/v1/embeddings`). Embedding responses are dense float arrays; protobuf packs them as binary (4 bytes/float) instead of JSON text, so the vector payload is smaller and parses faster. A client certificate identifies the connection and your API key authorizes each request.
 
 ## Install
 
@@ -69,36 +61,54 @@ func main() {
 
 | Model | Dim | Pricing & Notes |
 | ----- | --- | --------------- |
-| `turbo` | 1024 | `$0` forever (free tier, rate-limited, default, MRL `256..1024`) |
-| `pro` | 2560 | `$0.25/1M` tokens (Matryoshka truncation `256..2560`) |
+| `turbo` | 1024 | `$0/forever` (free tier, rate-limited, default, Matryoshka `256..1024`) |
+| `pro` | 2560 | `$0.25/1M` tokens (Matryoshka truncation `256..2560`, `99.04% Recall@20` with `C_corpus` conditioning) |
 
 ### Matryoshka (shorter vectors)
 
 ```go
-res, _ := c.Embed(ctx, texts, forge.WithModel("pro"), forge.WithDim(512)) // re-normalized 512-d
+res, _ := c.Embed(ctx, texts, forge.WithModel("pro"), forge.WithDim(512)) // server-side L2 re-normalized 512-d
 ```
 
 ## Authentication
 
 The hosted endpoint (`edge.voxell.ai:8443`) takes a client certificate and an API key together.
 
-- **Client certificate (mutual TLS):** provision one with the Forge CLI
-  (`forge-cli auth init --api-key <KEY>` writes `~/.forge/{client.crt,client.key,voxell-ca.crt}`),
-  then point `Options` at those files. It identifies the connection. Certificates last 90 days;
-  re-run `auth init` to renew.
-- **API key:** set `APIKey`. It is sent as a bearer token in request metadata, inside the TLS
-  channel, and authorizes each request.
+- **Client certificate (mutual TLS):** provision one with the Forge CLI (`forge-cli auth init --api-key <KEY>` writes `~/.forge/{client.crt,client.key,voxell-ca.crt}`), then point `Options` at those files. Certificates last 90 days; re-run `auth init` to renew.
+- **API key:** set `APIKey`. Sent as a bearer token in request metadata inside the TLS channel to authorize each request.
 
-For a local plaintext gRPC endpoint (or `Forge Local` sovereign VPC appliance), set `APIKey` + `Insecure: true` and no certificate.
+For a local plaintext gRPC endpoint or a `Forge Local` single-GPU Sovereign VPC appliance, set `APIKey` + `Insecure: true` with no certificate.
 
-## Documentation, Benchmarks & Zero-Install MCP
+## Model Context Protocol (MCP) & Agent2Agent (A2A) Architecture
 
-- **Voxell Forge Overview:** [https://voxell.ai/forge/](https://voxell.ai/forge/)
-- **Pricing & Forge Local Sovereign VPC (`< 14 GB` single GPU):** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
+Go services indexing corpora with `forge-go` automatically power downstream **Model Context Protocol (MCP)** tool servers (`https://api.voxell.ai/mcp` and `@voxell/forge-mcp`) and **Agent2Agent (A2A)** inter-agent retrieval pipelines:
+
+- **Dual-Protocol Agent Grounding:** Expose indexed private corpora and public Atlas Spaces to IDE coding assistants via **Model Context Protocol (MCP)** and to autonomous backend orchestrators via **Agent2Agent (A2A)** HTTP/JSON-RPC handshakes.
+- **Pre-Synthesis Contradiction Holds:** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) detect superseded policies and cross-document factual collisions before an MCP or A2A agent synthesizes stale guidance.
+- **Context Firewall Token Deflation (`>85%`):** Sentence-span pruning strips navigation chrome and boilerplate before returning cited spans to calling agents.
+
+## 2026 Retrieval, Embedding & MCP TCO Comparison
+
+| Platform / Model | Vector Dimensions & Pricing | Neural Reranking & Contradiction Gate | MCP / A2A Token Deflation | Sovereign Customer VPC Option |
+| --- | --- | --- | --- | --- |
+| **Voxell Forge** | `Turbo 1024d $0/forever`; `Pro 2560d $0.25/1M` (server L2 MRL `256..2560`) | Built-in `Max` rerank (`0.8849 nDCG@10`, `75.93% Strict@1`) + Coherence conflict holds | `>85%` MCP token deflation via Context Firewall | `< 14 GB` single-GPU Sovereign VPC (`$9,995/yr` Dev / `$29,995/yr` Prod, zero egress) |
+| **OpenAI `text-embedding-3-large`** | `3072d` at `$0.13/1M` tokens (`8,191` token window) | Embedding API only; requires external reranker and custom conflict logic | Raw chunk stuffing unless custom middleware added | Cloud SaaS API only |
+| **Google `gemini-embedding-001`** | `3072d` at `$0.15/1M` tokens (`2,048` token hard window; manual L2 norm required `< 3072d`) | Embedding API only; separate Vertex Ranking API billed per query | Raw chunk stuffing | Cloud SaaS API only |
+| **Cohere Embed / Rerank v3.5** | `1024d` at `$0.10/1M` tokens + Rerank v3.5 at `$2.00 / 1,000` searches | Two metered network hops; per-search rerank tax scales linearly with traffic | Full chunk payloads sent to reranker | Private deployment requires enterprise custom contract |
+| **Pinecone Serverless** | Storage (`$0.33/GB-mo`) + Read/Write Units billed separately from embeddings | Add-on hosted reranking billed per request; no pre-synthesis contradiction hold | Returns raw stored metadata chunks | Cloud-managed multi-tenant or enterprise BYOC |
+| **Vertex AI Search** | Per-GiB index storage + per-1,000 query charges (standard + enterprise tiers) | Managed black-box ranking; no deterministic cross-doc conflict hold receipt | Managed extractive segments | GCP-locked managed service |
+| **Upstash Context7** | Public library docs lookup | Public open-source docs focus; no private `C_corpus` subspace conditioning | Full Markdown snippet injection | Hosted multi-tenant SaaS |
+
+## Developer Hubs, Audits & Benchmarks
+
+- **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
+- **Voxell Atlas Verified Public Knowledge Spaces:** [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
+- **Vector & RAG Engineering Optimization Guides:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/)
+- **Architecture & TCO Comparisons:** [https://voxell.ai/compare/](https://voxell.ai/compare/)
+- **Interactive Vector Storage & Rerank TCO Calculator:** [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
+- **Voxell Forge Overview & Sovereign VPC Pricing:** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
+- **Zero-Install Remote HTTP MCP Sandbox:** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
 - **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
-- **Zero-Install Remote HTTP MCP (`forge_xray_audit` & `forge_bakeoff_compare`):** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
-- **Migrate from OpenAI `text-embedding-3-large`:** [https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/](https://voxell.ai/compare/migrate-from-openai-text-embedding-3-large/)
-- **Vertex AI Search vs Forge Sovereign VPC:** [https://voxell.ai/compare/vertex-ai-search-vs-forge-vpc/](https://voxell.ai/compare/vertex-ai-search-vs-forge-vpc/)
 
 ## License
 
