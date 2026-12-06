@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "forge-go: Native gRPC + mTLS Go Client for Voxell Forge"
+message: "If you use forge-go in Go services or retrieval infrastructure, please cite it using this metadata."
+type: software
+version: "0.1.0"
+date-released: "2026-12-06"
+license: MIT
+url: "https://voxell.ai/forge/"
+repository-code: "https://github.com/VoxellInc/forge-go"
+authors:
+  - family-names: "Corners"
+    given-names: "Jonathan"
+    affiliation: "Voxell, Inc."
+  - name: "Voxell, Inc."
+    website: "https://voxell.ai"
+keywords:
+  - "Golang"
+  - "gRPC"
+  - "mTLS"
+  - "Embeddings"
+  - "Matryoshka Representation Learning"
+  - "Model Context Protocol"
+  - "Voxell Forge"

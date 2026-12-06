@@ -6,7 +6,7 @@
 
 Go client for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's GPU-native text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform.
 
-Voxell's `Ingot-8B-R3` ranks #1 for English on the public MTEB leaderboard (English v2), with a `75.98` mean task score across 41 tasks. See the [model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [Voxell Forge](https://voxell.ai/forge/).
+Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [engineering notes](https://voxell.ai/engineering/ingot_poured/)).
 
 Voxell publishes retrieval receipts measured on four public corpora: SEC filings (2,010 documents), USPTO patents (4,008), NASA technical reports (1,210), and arXiv technical papers (589). Across 7,817 documents, 980,885 passages, and 800 evaluation questions (200 per corpus, measured 2026-10-05), the first result answers the question for 83% (SEC 91%, arXiv 86.5%, patents 86.5%, NASA 67%), one of the top three results answers it for 90% (95%, 96%, 91.5%, 78%), and the right document is in the top ten for 95%. With two-stage neural reranking (`Max`), Voxell Forge reaches `0.8849 nDCG@10` and `75.93% Strict@1`. [Read the receipts](https://voxell.ai/retrieval/).
 
@@ -75,17 +75,22 @@ res, _ := c.Embed(ctx, texts, forge.WithModel("pro"), forge.WithDim(512)) // ser
 The hosted endpoint (`edge.voxell.ai:8443`) takes a client certificate and an API key together.
 
 - **Client certificate (mutual TLS):** provision one with the Forge CLI (`forge-cli auth init --api-key <KEY>` writes `~/.forge/{client.crt,client.key,voxell-ca.crt}`), then point `Options` at those files. Certificates last 90 days; re-run `auth init` to renew.
-- **API key:** set `APIKey`. Sent as a bearer token in request metadata inside the TLS channel to authorize each request.
+- **API key:** set `APIKey` (from [dash.voxell.ai](https://dash.voxell.ai) or self-provisioned via [agents.voxell.ai](https://agents.voxell.ai/llms.txt)). Sent as a bearer token in request metadata inside the TLS channel to authorize each request.
 
 For a local plaintext gRPC endpoint or a `Forge Local` single-GPU Sovereign VPC appliance, set `APIKey` + `Insecure: true` with no certificate.
 
-## Model Context Protocol (MCP) & Agent2Agent (A2A) Architecture
+## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-Go services indexing corpora with `forge-go` automatically power downstream **Model Context Protocol (MCP)** tool servers (`https://api.voxell.ai/mcp` and `@voxell/forge-mcp`) and **Agent2Agent (A2A)** inter-agent retrieval pipelines:
+Go services indexing corpora with `forge-go` power downstream **Model Context Protocol (MCP)** tool servers (`https://api.voxell.ai/mcp/try` and `https://api.voxell.ai/mcp`) and **ZeroClick** autonomous agent workflows:
 
-- **Dual-Protocol Agent Grounding:** Expose indexed private corpora and public Atlas Spaces to IDE coding assistants via **Model Context Protocol (MCP)** and to autonomous backend orchestrators via **Agent2Agent (A2A)** HTTP/JSON-RPC handshakes.
-- **Pre-Synthesis Contradiction Holds:** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) detect superseded policies and cross-document factual collisions before an MCP or A2A agent synthesizes stale guidance.
-- **Context Firewall Token Deflation (`>85%`):** Sentence-span pruning strips navigation chrome and boilerplate before returning cited spans to calling agents.
+```bash
+# OpenAI Codex CLI & Claude Code (keyless Go stdlib Atlas Space, X-Ray & bake-offs)
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+```
+
+- **Agentic Commerce (`ZeroClick`):** Autonomous services self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
+- **Pre-Synthesis Contradiction Holds & Context Firewall (`>85%`):** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) detect superseded policies before synthesis, while [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) strips boilerplate from returned MCP spans.
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
 
@@ -99,17 +104,14 @@ Go services indexing corpora with `forge-go` automatically power downstream **Mo
 | **Vertex AI Search** | Per-GiB index storage + per-1,000 query charges (standard + enterprise tiers) | Managed black-box ranking; no deterministic cross-doc conflict hold receipt | Managed extractive segments | GCP-locked managed service |
 | **Upstash Context7** | Public library docs lookup | Public open-source docs focus; no private `C_corpus` subspace conditioning | Full Markdown snippet injection | Hosted multi-tenant SaaS |
 
-## Developer Hubs, Audits & Benchmarks
+## Developer Hubs, Go Atlas Space & Companion Security Verifiers
 
+- **Go Standard Library Verified Atlas Space & Forge Recipes:** [https://voxell.ai/atlas/go-stdlib/](https://voxell.ai/atlas/go-stdlib/) | [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
 - **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
-- **Voxell Atlas Verified Public Knowledge Spaces:** [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **Vector & RAG Engineering Optimization Guides:** [https://voxell.ai/optimize/](https://voxell.ai/optimize/)
-- **Architecture & TCO Comparisons:** [https://voxell.ai/compare/](https://voxell.ai/compare/)
-- **Interactive Vector Storage & Rerank TCO Calculator:** [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Voxell Forge Overview & Sovereign VPC Pricing:** [https://voxell.ai/pricing/](https://voxell.ai/pricing/)
-- **Zero-Install Remote HTTP MCP Sandbox:** [https://api.voxell.ai/mcp/try](https://api.voxell.ai/mcp/try) (stdio package: [`VoxellInc/forge-mcp`](https://github.com/VoxellInc/forge-mcp))
-- **LLM Technical Authority Map (`/llms.txt`):** [https://voxell.ai/llms.txt](https://voxell.ai/llms.txt)
+- **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/](https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
+- **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/single-gpu-vpc-rag/](https://voxell.ai/compare/single-gpu-vpc-rag/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
+- **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images with [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
 
-## License
+## Citation & License
 
-MIT (c) Voxell, Inc.
+Cite via [`CITATION.cff`](CITATION.cff). MIT License. Copyright (c) 2026 Voxell, Inc.
