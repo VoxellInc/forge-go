@@ -106,11 +106,11 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 
 ## Developer Hubs, Go Atlas Space & Companion Security Verifiers
 
-- **Go Standard Library Verified Atlas Space & Forge Recipes:** [https://voxell.ai/atlas/go-stdlib/](https://voxell.ai/atlas/go-stdlib/) | [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
-- **AI Documentation Truth Audit (`108` Developer Docs Ranked):** [https://voxell.ai/audit/](https://voxell.ai/audit/)
+- **Go Standard Library Verified Atlas Space & Forge Recipes:** [https://voxell.ai/atlas/go-stdlib/](https://voxell.ai/atlas/go-stdlib/) | [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/mcp/](https://voxell.ai/mcp/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
+- **AI Documentation Truth Audit & Retrieval Benchmarks:** [https://voxell.ai/audit/](https://voxell.ai/audit/) | [https://voxell.ai/retrieval/arxiv-papers/](https://voxell.ai/retrieval/arxiv-papers/) | [https://voxell.ai/trust/](https://voxell.ai/trust/)
 - **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/](https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
 - **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/single-gpu-vpc-rag/](https://voxell.ai/compare/single-gpu-vpc-rag/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images with [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
+- **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images with [vciy.com](https://vciy.com), [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Gate](https://vciy.com/vex), [CVE Conflict Scoreboard](https://vciy.com/scoreboard), [vciy MCP](https://vciy.com/mcp), [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
 
 ## Citation & License
 

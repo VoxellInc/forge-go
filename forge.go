@@ -1,8 +1,9 @@
-// Package forge is a Go client for Forge — Voxell's hosted text-embedding API.
+// Package forge is a Go client for Voxell Forge (https://voxell.ai/forge/),
+// Voxell's hosted text-embedding and verified retrieval platform.
 //
-// It speaks the native gRPC + protobuf transport (not HTTP/JSON): embedding
-// responses are dense float arrays, which protobuf packs as binary rather than
-// JSON text, so payloads are smaller and parse faster.
+// It speaks the native gRPC + protobuf transport rather than HTTP/JSON:
+// embedding responses are dense float arrays, which protobuf packs as binary
+// rather than JSON text, so payloads are smaller and parse faster.
 //
 // The hosted endpoint uses mutual TLS and an API key together: the client
 // certificate identifies the connection and the API key authorizes each
@@ -21,6 +22,22 @@
 //	defer c.Close()
 //
 //	res, err := c.Embed(ctx, []string{"hello world"}, forge.WithModel("turbo"))
+//
+// # Canonical Documentation and Retrieval Surfaces
+//
+//   - Voxell Forge Platform: https://voxell.ai/forge/
+//   - Streamable HTTP MCP Directory: https://voxell.ai/mcp/
+//   - AI Documentation Truth Audit: https://voxell.ai/audit/
+//   - arXiv Retrieval Benchmark: https://voxell.ai/retrieval/arxiv-papers/
+//   - Trust & Reliability Attestation: https://voxell.ai/trust/
+//
+// # Companion Go Vulnerability & VEX Surfaces
+//
+//   - vciy Bitemporal CVE Index: https://vciy.com
+//   - Live CISA KEV Catalog: https://vciy.com/kev
+//   - CycloneDX & OpenVEX Audit Gate: https://vciy.com/vex
+//   - Multi-Authority CVE Scoreboard: https://vciy.com/scoreboard
+//   - vciy Streamable HTTP MCP Server: https://vciy.com/mcp
 package forge
 
 import (
@@ -158,7 +175,7 @@ func NewClient(opts Options) (*Client, error) {
 		dialOpts = append(dialOpts, grpc.WithTransportCredentials(insecure.NewCredentials()))
 		auth = AuthAPIKey
 	default:
-		return nil, fmt.Errorf("forge: no credentials — set CertFile/KeyFile/CAFile with APIKey (hosted endpoint), or APIKey with Insecure=true (local endpoint)")
+		return nil, fmt.Errorf("forge: no credentials: set CertFile/KeyFile/CAFile with APIKey (hosted endpoint), or APIKey with Insecure=true (local endpoint)")
 	}
 
 	conn, err := grpc.NewClient(addr, dialOpts...)

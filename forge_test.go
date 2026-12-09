@@ -36,11 +36,11 @@ func liveClient(t *testing.T) *forge.Client {
 	t.Helper()
 	cert := homeForge("client.crt")
 	if _, err := os.Stat(cert); err != nil {
-		t.Skip("no ~/.forge/client.crt — skipping live gRPC test")
+		t.Skip("no ~/.forge/client.crt: skipping live gRPC test")
 	}
 	key := os.Getenv("FORGE_API_KEY")
 	if key == "" {
-		t.Skip("FORGE_API_KEY not set — skipping live gRPC test")
+		t.Skip("FORGE_API_KEY not set: skipping live gRPC test")
 	}
 	c, err := forge.NewClient(forge.Options{
 		Address:  forge.DefaultAddress,
