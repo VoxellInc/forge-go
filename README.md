@@ -3,6 +3,8 @@
 [![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/VoxellInc/forge-go.svg)](https://pkg.go.dev/github.com/VoxellInc/forge-go)
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
+[![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
 Go client for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's GPU-native text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform.
 
@@ -111,6 +113,7 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 - **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/](https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
 - **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/single-gpu-vpc-rag/](https://voxell.ai/compare/single-gpu-vpc-rag/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
 - **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images with [vciy.com](https://vciy.com), [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Gate](https://vciy.com/vex), [CVE Conflict Scoreboard](https://vciy.com/scoreboard), [vciy MCP](https://vciy.com/mcp), [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
+- **Frontier Empirical Leaderboards & Receipt Verifier:** [Voxell Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/) | [VCIY CVE, KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard) | [Client-Side OpenVEX & SHA-256 Verifier](https://vciy.com/verify)
 
 ## Citation & License
 
