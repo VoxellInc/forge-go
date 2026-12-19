@@ -1,12 +1,12 @@
 # forge-go
 
-[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell-ai/)
+[![AI Docs Truth](https://api.voxell.ai/badge/voxell.ai.svg)](https://voxell.ai/audit/voxell.ai/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/VoxellInc/forge-go.svg)](https://pkg.go.dev/github.com/VoxellInc/forge-go)
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://github.com/VoxellInc/forge-mcp)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.voxell%2Fforge-0d6b4a)](https://voxell.ai/mcp/#mcp-live-demo)
 [![OpenVEX Verified](https://app.vciy.com/badge/openvex.svg)](https://vciy.com/verify)
 [![Live CISA KEV](https://app.vciy.com/badge/kev.svg)](https://vciy.com/kev)
 
-Go client for [**Voxell Forge**](https://voxell.ai/forge/), Voxell's GPU-native text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform.
+Go client for [**Voxell Forge**](https://voxell.ai/forge/) ([Documentation](https://voxell.ai/docs/) | [Live MCP Demo](https://voxell.ai/mcp/#mcp-live-demo) | [Retrieval Receipts](https://voxell.ai/retrieval/) | [Public Docs Auditor](https://voxell.ai/audit/)), Voxell's GPU-native text-embedding, neural reranking, **Model Context Protocol (MCP)**, and **Agent2Agent (A2A)** verified retrieval platform.
 
 Voxell's `Ingot-8B-R3` scored `75.98` Mean (Task) across the 41 MTEB English v2 tasks; when MTEB published its results in June 2026, that was, to our knowledge, the #1 score among English embedding models developed in the US ([model card](https://huggingface.co/JCorners/Ingot-8B-R3) and [engineering notes](https://voxell.ai/engineering/ingot_poured/)).
 
@@ -83,15 +83,15 @@ For a local plaintext gRPC endpoint or a `Forge Local` single-GPU Sovereign VPC 
 
 ## Keyless HTTP MCP & ZeroClick Agentic Storefront
 
-Go services indexing corpora with `forge-go` power downstream **Model Context Protocol (MCP)** tool servers (`https://api.voxell.ai/mcp/try` and `https://api.voxell.ai/mcp`) and **ZeroClick** autonomous agent workflows:
+Go services indexing corpora with `forge-go` power downstream **Model Context Protocol (MCP)** tool servers (`https://api.voxell.ai/mcp`, interactive playground at [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo)) and **ZeroClick** autonomous agent workflows:
 
 ```bash
 # OpenAI Codex CLI & Claude Code (keyless Go stdlib Atlas Space, X-Ray & bake-offs)
-codex mcp add voxell-forge --url https://api.voxell.ai/mcp/try
-claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
+codex mcp add voxell-forge --url https://api.voxell.ai/mcp
+claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp
 ```
 
-- **Agentic Commerce (`ZeroClick`):** Autonomous services self-provision `Free` (`$0`) or `Builder` (`$49/mo`) keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
+- **Plans & Agentic Commerce (`ZeroClick`):** Start at `$0` Free, add a `$10` PAYG Wallet (`2,000` cited answers), or upgrade to `$24/mo` Builder / `$129/mo` Team ([https://voxell.ai/pricing/](https://voxell.ai/pricing/)). Autonomous services self-provision keys via [https://agents.voxell.ai/llms.txt](https://agents.voxell.ai/llms.txt) and [https://agents.voxell.ai/manifest.json](https://agents.voxell.ai/manifest.json) (`ZC-Agent-Authorization: Bearer <fk_key>` on `402` payment challenges).
 - **Pre-Synthesis Contradiction Holds & Context Firewall (`>85%`):** Coherence checks (`GET /v1/answers/{corpus}/conflicts`) detect superseded policies before synthesis, while [Context Firewall](https://voxell.ai/compare/mcp-token-firewall/) strips boilerplate from returned MCP spans.
 
 ## 2026 Retrieval, Embedding & MCP TCO Comparison
@@ -108,11 +108,11 @@ claude mcp add --transport http voxell-forge https://api.voxell.ai/mcp/try
 
 ## Developer Hubs, Go Atlas Space & Companion Security Verifiers
 
-- **Go Standard Library Verified Atlas Space & Forge Recipes:** [https://voxell.ai/atlas/go-stdlib/](https://voxell.ai/atlas/go-stdlib/) | [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/) | [https://voxell.ai/mcp/](https://voxell.ai/mcp/) | [https://voxell.ai/atlas/](https://voxell.ai/atlas/)
+- **Documentation, Live MCP Demo & Go Atlas Space:** [https://voxell.ai/docs/](https://voxell.ai/docs/) | [https://voxell.ai/mcp/#mcp-live-demo](https://voxell.ai/mcp/#mcp-live-demo) | [https://voxell.ai/retrieval/](https://voxell.ai/retrieval/) | [https://voxell.ai/atlas/go-stdlib/](https://voxell.ai/atlas/go-stdlib/) | [https://voxell.ai/forge/recipes/](https://voxell.ai/forge/recipes/)
 - **AI Documentation Truth Audit & Retrieval Benchmarks:** [https://voxell.ai/audit/](https://voxell.ai/audit/) | [https://voxell.ai/retrieval/arxiv-papers/](https://voxell.ai/retrieval/arxiv-papers/) | [https://voxell.ai/trust/](https://voxell.ai/trust/)
 - **Vector Optimization & Error Reference:** [https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/](https://voxell.ai/optimize/pgvector-2000-dimension-limit-hnsw/) | [https://voxell.ai/errors/](https://voxell.ai/errors/)
 - **Architecture Comparisons & Calculators:** [https://voxell.ai/compare/single-gpu-vpc-rag/](https://voxell.ai/compare/single-gpu-vpc-rag/) | [https://voxell.ai/tools/vector-calculator/](https://voxell.ai/tools/vector-calculator/)
-- **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images with [vciy.com](https://vciy.com), [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Gate](https://vciy.com/vex), [CVE Conflict Scoreboard](https://vciy.com/scoreboard), [vciy MCP](https://vciy.com/mcp), [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
+- **Companion Go Vulnerability & VEX Tools:** Audit `go.sum` and container images via `https://app.vciy.com/api/v1/mcp`, [vciy.com](https://vciy.com), [Live CISA KEV](https://vciy.com/kev), [CycloneDX / OpenVEX Gate](https://vciy.com/vex), [CVE Conflict Scoreboard](https://vciy.com/scoreboard), [Vesper Sovereign AI](https://vciy.com/vesper), [Vulnerability Decision Records](https://vciy.com/vdr), [`VoxellInc/vciy-verify`](https://github.com/VoxellInc/vciy-verify), and [agents.vciy.com](https://agents.vciy.com/manifest.json).
 - **Frontier Empirical Leaderboards & Receipt Verifier:** [Voxell Contradiction & MCP Leaderboard](https://voxell.ai/leaderboard/) | [VCIY CVE, KEV & OpenVEX Safety Leaderboard](https://vciy.com/leaderboard) | [Client-Side OpenVEX & SHA-256 Verifier](https://vciy.com/verify)
 
 ## Citation & License

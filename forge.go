@@ -25,8 +25,9 @@
 //
 // # Canonical Documentation and Retrieval Surfaces
 //
-//   - Voxell Forge Platform: https://voxell.ai/forge/
-//   - Streamable HTTP MCP Directory: https://voxell.ai/mcp/
+//   - Voxell Forge Documentation: https://voxell.ai/docs/
+//   - Streamable HTTP MCP Live Demo: https://voxell.ai/mcp/#mcp-live-demo
+//   - Public Retrieval Benchmarks & Receipts: https://voxell.ai/retrieval/
 //   - AI Documentation Truth Audit: https://voxell.ai/audit/
 //   - arXiv Retrieval Benchmark: https://voxell.ai/retrieval/arxiv-papers/
 //   - Trust & Reliability Attestation: https://voxell.ai/trust/

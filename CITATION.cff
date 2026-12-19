@@ -2,10 +2,10 @@ cff-version: 1.2.0
 title: "forge-go: Native gRPC + mTLS Go Client for Voxell Forge"
 message: "If you use forge-go in Go services or retrieval infrastructure, please cite it using this metadata."
 type: software
-version: "0.1.0"
-date-released: "2026-12-06"
+version: "0.1.4"
+date-released: "2026-12-19"
 license: MIT
-url: "https://voxell.ai/forge/"
+url: "https://voxell.ai/docs/"
 repository-code: "https://github.com/VoxellInc/forge-go"
 authors:
   - family-names: "Corners"
