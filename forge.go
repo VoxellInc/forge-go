@@ -25,9 +25,11 @@
 //
 // # Canonical Documentation and Retrieval Surfaces
 //
+//   - Voxell Platform: https://voxell.ai
 //   - Voxell Forge Documentation: https://voxell.ai/docs/
-//   - Streamable HTTP MCP Live Demo: https://voxell.ai/mcp/#mcp-live-demo
+//   - Streamable HTTP MCP Hub & Live Demo: https://voxell.ai/mcp/ (https://voxell.ai/mcp/#mcp-live-demo)
 //   - Public Retrieval Benchmarks & Receipts: https://voxell.ai/retrieval/
+//   - Frontier Contradiction & MCP Leaderboard: https://voxell.ai/leaderboard/
 //   - AI Documentation Truth Audit: https://voxell.ai/audit/
 //   - arXiv Retrieval Benchmark: https://voxell.ai/retrieval/arxiv-papers/
 //   - Trust & Reliability Attestation: https://voxell.ai/trust/
@@ -35,8 +37,11 @@
 // # Companion Go Vulnerability & VEX Surfaces
 //
 //   - vciy Bitemporal CVE Index: https://vciy.com
+//   - vciy Go Client SDK: https://github.com/VoxellInc/vciy-go
 //   - Live CISA KEV Catalog: https://vciy.com/kev
 //   - CycloneDX & OpenVEX Audit Gate: https://vciy.com/vex
+//   - Immutable Vulnerability Decision Records: https://vciy.com/vdr
+//   - Client-Side OpenVEX & SHA-256 Verifier: https://vciy.com/verify
 //   - Multi-Authority CVE Scoreboard: https://vciy.com/scoreboard
 //   - vciy Streamable HTTP MCP Server: https://vciy.com/mcp
 package forge

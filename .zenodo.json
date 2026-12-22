@@ -1,0 +1,55 @@
+{
+  "title": "forge-go: Native gRPC + mTLS Go Client for Voxell Forge",
+  "upload_type": "software",
+  "license": "mit",
+  "version": "0.3.0",
+  "publication_date": "2026-12-22",
+  "description": "Native gRPC + protobuf over mutual TLS Go client library for Voxell Forge (https://voxell.ai/forge/), Voxell's GPU-native text-embedding, neural reranking, Model Context Protocol (MCP), and verified retrieval platform.",
+  "creators": [
+    {
+      "name": "Corners, Jonathan",
+      "affiliation": "Voxell, Inc."
+    }
+  ],
+  "keywords": [
+    "Golang",
+    "gRPC",
+    "mTLS",
+    "Embeddings",
+    "Matryoshka Representation Learning",
+    "Model Context Protocol",
+    "Voxell Forge"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/VoxellInc/forge-go",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://voxell.ai",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://voxell.ai/mcp/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://voxell.ai/retrieval/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://vciy.com/scoreboard",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://vciy.com/kev",
+      "relation": "isReferencedBy",
+      "scheme": "url"
+    }
+  ]
+}
